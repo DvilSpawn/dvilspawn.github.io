@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IM War Room · Demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script defer src="data.js"></script>
+<script defer src="profile.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<noscript>This demo needs JavaScript.</noscript>
+<div id="login" hidden>
+  <div class="login-card">
+    <div class="brand-mark">W</div>
+    <h1>IM War Room</h1>
+    <div class="login-sub">Engagement Manager Workspace</div>
+    <form id="login-form" autocomplete="off">
+      <div class="form-group"><label class="form-label" for="user">Username</label><input class="form-input" id="user" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+      <div class="form-group"><label class="form-label" for="pass">Password</label><input class="form-input" id="pass" type="password" autocomplete="off" required></div>
+      <div class="login-error" id="login-error" role="alert"></div>
+      <button class="btn primary">Sign in</button>
+    </form>
+    <div class="login-hint">Demo login: <strong>admin</strong> / <strong>admin</strong><br>Every customer here is fictional.</div>
+    <a href="../">← Back to portfolio</a>
+  </div>
+</div>
+<div class="app-layout" id="app" hidden>
+  <nav id="sidebar" aria-label="Workspace"></nav>
+  <main class="app-content" id="main"></main>
+</div>
+<div id="modal-overlay"></div>
+<div id="toast" role="status"></div>
+</body>
+</html>
