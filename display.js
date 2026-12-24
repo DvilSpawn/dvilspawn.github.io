@@ -1,4 +1,17 @@
 const root = document.documentElement;
+const colors = document.querySelector('#colorblind');
+function setColors(active) {
+  root.classList.toggle('colorblind', active);
+  colors.setAttribute('aria-pressed', String(active));
+  colors.textContent = active ? 'Colorblind on' : 'Colorblind off';
+}
+try { setColors(localStorage.getItem('colorblind') === 'on'); } catch {}
+colors.hidden = false;
+colors.onclick = () => {
+  const active = !root.classList.contains('colorblind');
+  setColors(active);
+  try { localStorage.setItem('colorblind', active ? 'on' : 'off'); } catch {}
+};
 const motion = document.querySelector('#motion');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 let enabled = !preference.matches;
@@ -29,12 +42,16 @@ const caption = scope.querySelector('figcaption');
 const tracks = scope.querySelectorAll('.track');
 function showStrength(track) {
   if (track.classList.contains('selected')) return;
-  tracks.forEach(item => item.classList.toggle('selected', item === track));
+  tracks.forEach(item => {
+    item.classList.toggle('selected', item === track);
+    item.setAttribute('aria-pressed', String(item === track));
+  });
   caption.querySelector('strong').textContent = track.getAttribute('aria-label');
   caption.querySelector('div').textContent = track.dataset.proof;
   enter(caption, 5);
 }
 tracks.forEach(track => {
+  track.setAttribute('aria-pressed','false');
   track.onfocus = track.onclick = () => showStrength(track);
   track.onpointerenter = e => {
     if (e.pointerType === 'mouse') showStrength(track);
