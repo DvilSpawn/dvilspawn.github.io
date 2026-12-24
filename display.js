@@ -40,7 +40,16 @@ preference.onchange = e => { if (e.matches) setMotion(false); };
 const scope = document.querySelector('figure');
 const caption = scope.querySelector('figcaption');
 const tracks = scope.querySelectorAll('.track');
-function showStrength(track) {
+let lastActivity = performance.now();
+function noteActivity() {
+  lastActivity = performance.now();
+}
+for (const event of ['pointermove','pointerdown','keydown','scroll']) {
+  window.addEventListener(event, noteActivity, {passive:true});
+}
+function showStrength(track, automatic = false) {
+  if (!automatic) noteActivity();
+  caption.setAttribute('aria-live', automatic ? 'off' : 'polite');
   if (track.classList.contains('selected')) return;
   tracks.forEach(item => {
     item.classList.toggle('selected', item === track);
@@ -50,7 +59,19 @@ function showStrength(track) {
   caption.querySelector('div').textContent = track.dataset.proof;
   enter(caption, 5);
 }
-tracks.forEach(track => {
+// The sweep starts at 54 degrees clockwise from north. Use each marker's
+// pulse boundary for both the ring and caption so pauses cannot cause drift.
+const signals = [[95,-72],[-212,136],[210,210]];
+tracks.forEach((track, index) => {
+  const [x,y] = signals[index];
+  const degrees = Math.atan2(x,-y) * 180 / Math.PI;
+  const phase = ((degrees - 54 + 360) % 360) / 360;
+  track.style.setProperty('--delay', (phase - 1) * 7 + 's');
+  track.addEventListener('animationiteration', event => {
+    if (event.animationName !== 'pulse' || !enabled || document.hidden ||
+        scope.classList.contains('idle') || performance.now() - lastActivity < 3000) return;
+    showStrength(track, true);
+  });
   track.setAttribute('aria-pressed','false');
   track.onfocus = track.onclick = () => showStrength(track);
   track.onpointerenter = e => {
@@ -162,7 +183,7 @@ for(let i=0;i<180;i++){
   ctx.fillStyle=i%15?'#628e56':'#c2c9c5';
   ctx.fillRect(443,0,i%15?10:29,3);
 }
-for(const [x,y] of [[95,-72],[-212,136],[210,210]]){
+for(const [x,y] of signals){
   ctx.lineWidth=3;
   circle(x,y,26,'#ff4e40');
   circle(x,y,12,'#ff4e40',true);

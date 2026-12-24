@@ -63,9 +63,9 @@ h1,.mark{ text-shadow:0 0 26px #97c65c22 }
 }
 .sweep{position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 54deg,transparent 282deg,#97c65c55 359deg,#97c65c 359deg)}
 .track{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:50%;width:48px;height:48px;padding:0}
-.track:first-of-type{left:59.5%;top:42.8%;--delay:-1.73s}
-.track:nth-of-type(2){left:28.8%;top:63.6%;--delay:-3.64s}
-.track:last-of-type{left:71%;top:71%;--delay:-5.4s}
+.track:first-of-type{left:59.5%;top:42.8%}
+.track:nth-of-type(2){left:28.8%;top:63.6%}
+.track:last-of-type{left:71%;top:71%}
 .track::after{content:"";position:absolute;inset:12px;border:1px solid var(--accent);border-radius:50%;box-shadow:0 0 16px #ff4e4070}
 .track:is(:hover,.selected){background:#ff4e4022;box-shadow:inset 0 0 0 1px var(--accent)}
 figcaption{font:14px/1.5 Consolas,monospace;text-align:center;min-height:5em;margin-top:14px}
@@ -123,7 +123,7 @@ nav a:hover,summary:hover{text-shadow:0 0 14px #ff4e4066}
 .moving figure{transform:translate(calc(-1 * var(--dx,0px)),calc(-1 * var(--dy,0px)));transition:transform .45s ease-out}
 .moving .hero::before{transition:background-position .5s ease-out}
 .moving .sweep{animation:scan 7s linear infinite}
-.moving .track::after{animation:pulse 7s var(--delay) linear infinite}
+.moving .track::after{animation:pulse 7s var(--delay,0s) linear infinite}
 .moving figure.idle .track::after,.moving figure.idle .sweep{animation-play-state:paused}
 .moving details[open] p{animation:unfold .35s ease-out}
 @supports (interpolate-size:allow-keywords){
