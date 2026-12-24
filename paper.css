@@ -181,3 +181,47 @@ nav a:hover,summary:hover{text-shadow:0 0 14px #ff4e4066}
 .colorblind figure:has(.track:first-of-type.selected) strong::before{content:"1 / "}
 .colorblind figure:has(.track:nth-of-type(2).selected) strong::before{content:"2 / "}
 .colorblind figure:has(.track:last-of-type.selected) strong::before{content:"3 / "}
+
+/* Section titles lift into place. Each project draws its own scan line. */
+h2{font-size:clamp(40px,5.4vw,76px)}
+article{position:relative}
+article::before{
+  content:"";position:absolute;top:-1px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent) 0 8%,var(--lime) 8% 100%);
+  transform-origin:left;opacity:.65;pointer-events:none
+}
+.moving.watching .section-prompt:not(.visible),
+.moving.watching .section-prompt:not(.visible)+h2,
+.moving.watching article:not(.visible):not(:focus-within),
+.moving.watching article.visible>:last-child:not(.visible):not(:focus-within){opacity:.35}
+.moving .section-prompt.visible+h2{animation:titleLift .8s cubic-bezier(.16,.8,.18,1)}
+.moving article.visible::before{animation:drawLine .95s cubic-bezier(.2,.65,.25,1)}
+.moving article.visible>div:first-child,.moving #about p.visible{
+  animation:liftCopy .84s cubic-bezier(.16,.8,.18,1)
+}
+.moving article.visible h3{animation:lockTitle .85s ease-out}
+.moving article> :last-child.visible{animation:openPanel .8s cubic-bezier(.22,.72,.18,1)}
+.moving .apps.visible a{animation:liftCopy .64s ease-out backwards}
+.moving .apps.visible a:nth-child(2){animation-delay:.12s}
+.moving .apps.visible a:nth-child(3){animation-delay:.24s}
+.moving article:focus-within :is(div,aside,h3,a){animation:none}
+@keyframes titleLift{
+  from{clip-path:inset(0 0 100% 0);transform:translateY(34px);color:var(--lime)}
+  to{clip-path:inset(-10%);transform:none;color:var(--ink)}
+}
+@keyframes drawLine{
+  from{transform:scaleX(0);opacity:1}
+  65%{transform:scaleX(1);opacity:1;box-shadow:0 0 14px var(--lime)}
+}
+@keyframes liftCopy{
+  from{opacity:.12;transform:translateY(48px)}
+  to{opacity:1;transform:none}
+}
+@keyframes lockTitle{
+  from{color:var(--accent);letter-spacing:.025em}
+  to{color:var(--ink);letter-spacing:-.055em}
+}
+@keyframes openPanel{
+  from{clip-path:inset(0 100% 0 0);opacity:.28}
+  to{clip-path:inset(-4%);opacity:1}
+}

@@ -77,24 +77,36 @@ function enter(element, distance = 18) {
   ], {duration: 490, easing: 'cubic-bezier(.18,.7,.26,1)'});
 }
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
+  new IntersectionObserver(([entry]) => {
+    scope.classList.toggle('idle', !entry.isIntersecting);
+  }).observe(scope);
+
+  // Reserve enough space for the leading edge to be seen before firing.
+  const panels = document.querySelectorAll('.section-prompt, article, article > :last-child, #about p');
+  let reveal;
+  function watchPanels() {
+    reveal?.disconnect();
+    const inset = Math.round(Math.min(innerHeight * .19, 185));
+    reveal = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) target.classList.add('visible');
+      }
+    }, {rootMargin: '0px 0px -' + inset + 'px 0px'});
+    panels.forEach(panel => reveal.observe(panel));
+  }
+  watchPanels();
+  root.classList.add('watching');
+  window.addEventListener('resize', watchPanels);
+  // Re-arm only after scrolling back above the entire panel.
+  const reset = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.target === scope) {
-        scope.classList.toggle('idle', !entry.isIntersecting);
-      } else if (entry.isIntersecting) {
-        if (entry.target.matches('.section-prompt')) entry.target.classList.add('visible');
-        else enter(entry.target);
-        observer.unobserve(entry.target);
+      if (!entry.isIntersecting && entry.boundingClientRect.top >= innerHeight) {
+        entry.target.classList.remove('visible');
       }
     }
   });
-  document.querySelectorAll('article, h2, #about p, figure, .section-prompt').forEach(el => observer.observe(el));
+  panels.forEach(panel => reset.observe(panel));
 }
-// Keep native fragment history and focus while transitioning between sections.
-window.addEventListener('hashchange', () => {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target) enter(target === document.body ? hero : target, 12);
-});
 const stages = [
   document.querySelector('#result').textContent,
   'Check the project plan. Training starts Thursday and every attendee needs an approved account. Who can confirm access?',
