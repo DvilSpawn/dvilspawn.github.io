@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiran Jayan — Applied AI & Enterprise Implementation</title>
 <meta name="description" content="Kiran Jayan's portfolio of Rocketlane implementation work, AI-assisted project monitoring and independent Android products.">
-<link rel="stylesheet" href="paper.css">
-<script defer src="display.js"></script>
+<link rel="stylesheet" href="paper.css?v=2">
+<script defer src="display.js?v=2"></script>
 </head>
 <body id="top">
 <header><a class="mark" href="#top">KJ<span>_</span></a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/DvilSpawn">GitHub ↗</a></nav></header>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/DvilSpawn">GitHub ↗</a>
+<button id="motion" hidden aria-label="Motion" aria-pressed="true">Motion on</button></nav></header>
 <main>
 <section class="hero">
-<div><small>Applied AI / Enterprise implementation</small>
+<div><div class="prompt" aria-hidden="true">&gt; <b>load profile / kiran_jayan</b></div>
+<small>Applied AI / Enterprise implementation</small>
 <h1>Kiran Jayan<span>.</span></h1>
 <p>I help teams roll out Rocketlane and build tools that flag project risks. Outside work, I make command-line apps for Android.</p>
 <a class="cta" href="#work">Explore my work ↓</a></div>
-<figure aria-hidden="true"><canvas width="1000" height="1000"></canvas></figure>
+<figure aria-hidden="true"><canvas width="1000" height="1000"></canvas>
+<div class="sweep"></div><i></i><i></i><i></i>
+<div class="readout">◉ &nbsp;03 TRACKS</div></figure>
 </section>
 <section id="work">
 <h2>Selected work</h2>
@@ -25,7 +29,7 @@
 <div><small>01 / Implementation management</small>
 <h3>War Room</h3>
 <p>After a customer call, the project plan can still look healthy even when a key decision is overdue. I built War Room to bring customer sentiment, decisions and follow-ups into one view.</p>
-<details><summary>Read the case study</summary>
+<details><summary>War Room case study</summary>
 <p>I connected Rocketlane through its REST APIs and Model Context Protocol. A Python and Flask service on Railway keeps project and session history so managers can revisit earlier decisions.</p>
 <p>I tested AI-generated signals against the underlying project context. The manager reviews the evidence and decides what deserves escalation. Try the example to see how a single comment can change the next step.</p></details></div>
 <aside>
@@ -39,6 +43,9 @@
 <article>
 <div><small>02 / Independent products</small><h3>Re:TUI</h3>
 <p>I wanted to use my phone from a command prompt. That idea grew into three Android apps for launching tools, managing files and typing commands.</p>
+<details><summary>Re:TUI case study</summary>
+<p>On a phone, a command is only useful if it’s easy to type. I split the workflow across three apps so people can choose how much of their home screen to change.</p>
+<p>The launcher runs commands and supports Lua modules. Keys puts terminal controls on the keyboard, while the file manager uses two panes to keep the source and destination visible during batch operations.</p></details>
 <a href="https://re-tui.pages.dev/">Visit Re:TUI ↗</a></div>
 <div class="apps">
 <a href="https://play.google.com/store/apps/details?id=com.dvil.tui_renewed">CLI Launcher <em>Google Play ↗</em></a>

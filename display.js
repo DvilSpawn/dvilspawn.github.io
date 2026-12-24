@@ -1,3 +1,67 @@
+const root = document.documentElement;
+const motion = document.querySelector('#motion');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let enabled = !preference.matches;
+try {
+  if (localStorage.getItem('motion') === 'off') enabled = false;
+} catch {}
+function setMotion(value) {
+  enabled = value;
+  root.classList.toggle('moving', value);
+  motion.textContent = value ? 'Motion on' : 'Motion off';
+  motion.setAttribute('aria-pressed', String(value));
+  if (!value) {
+    document.getAnimations().forEach(animation => animation.cancel());
+    root.style.removeProperty('--dx');
+    root.style.removeProperty('--dy');
+  }
+}
+setMotion(enabled);
+motion.hidden = false;
+motion.onclick = () => {
+  setMotion(!enabled);
+  try { localStorage.setItem('motion', enabled ? 'on' : 'off'); } catch {}
+};
+preference.onchange = e => { if (e.matches) setMotion(false); };
+
+const scope = document.querySelector('figure');
+const hero = document.querySelector('.hero');
+hero.onpointermove = e => {
+  if (!enabled || e.pointerType !== 'mouse') return;
+  const box = hero.getBoundingClientRect();
+  root.style.setProperty('--dx', ((e.clientX-box.left)/box.width-.5)*20+'px');
+  root.style.setProperty('--dy', ((e.clientY-box.top)/box.height-.5)*16+'px');
+};
+hero.onpointerleave = () => {
+  root.style.removeProperty('--dx');
+  root.style.removeProperty('--dy');
+};
+
+function enter(element, distance = 18) {
+  if (!enabled || !element.animate) return;
+  element.animate([
+    {opacity: .28, transform: 'translateY('+distance+'px)'},
+    {opacity: 1, transform: 'translateY(0)'}
+  ], {duration: 490, easing: 'cubic-bezier(.18,.7,.26,1)'});
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === scope) {
+        scope.classList.toggle('idle', !entry.isIntersecting);
+      } else if (entry.isIntersecting) {
+        enter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('article, h2, #about p, figure').forEach(el => observer.observe(el));
+}
+// Keep native fragment history and focus while transitioning between sections.
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) enter(target === document.body ? hero : target, 12);
+});
 const stages = [
   document.querySelector('#result').textContent,
   'Check the project plan. Training starts Thursday and every attendee needs an approved account. Who can confirm access?',
@@ -7,6 +71,7 @@ const buttons = document.querySelectorAll('.steps button');
 buttons.forEach((button, i) => button.onclick = () => {
   buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   document.querySelector('#result').textContent = stages[i];
+  enter(document.querySelector('#result'), 6);
 });
 
 // Plot terrain contours under a circular instrument grid.
@@ -37,13 +102,6 @@ for(let i=1;i<=4;i++) circle(0,0,i*106,'#adb7b277');
 ctx.fillStyle='#adb7b288';
 ctx.fillRect(-430,-1,860,2);
 ctx.fillRect(-1,-430,2,860);
-for(let i=0;i<110;i++){
-  ctx.rotate(-.006);
-  ctx.fillStyle='rgba(151,198,92,'+i/460+')';
-  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,430,0,.007);ctx.fill();
-}
-ctx.fillStyle='#97c65c';
-ctx.fillRect(0,0,430,3);
 ctx.restore();
 for(let i=0;i<180;i++){
   ctx.rotate(tau/180);
