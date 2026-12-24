@@ -103,7 +103,7 @@ if ('IntersectionObserver' in window) {
   }).observe(scope);
 
   // Reserve enough space for the leading edge to be seen before firing.
-  const panels = document.querySelectorAll('.section-prompt, article, aside, .component, #about p');
+  const panels = document.querySelectorAll('.prompt, article, aside, .component, #about p');
   let reveal;
   function watchPanels() {
     reveal?.disconnect();
@@ -118,10 +118,10 @@ if ('IntersectionObserver' in window) {
   watchPanels();
   root.classList.add('watching');
   window.addEventListener('resize', watchPanels);
-  // Re-arm only after scrolling back above the entire panel.
+  // Re-arm at either edge, keeping partially visible panels stable.
   const reset = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting && entry.boundingClientRect.top >= innerHeight) {
+      if (!entry.isIntersecting) {
         entry.target.classList.remove('visible');
       }
     }
