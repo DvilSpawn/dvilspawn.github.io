@@ -68,7 +68,7 @@ function route() {
   closeModal();
   const profile = location.hash === PROFILE_HASH;
   if (profile && !state.in) { state.in = true; save(); return route(); } // The resume link skips the demo login.
-  if (!state.in) { $('user').focus(); return; }
+  if (!state.in) { $('sign-in').focus(); return; }
   const p = current();
   const page = p ? 'project' : location.hash === '#/signals' ? 'signals' : location.hash === '#/reports' ? 'reports' : 'projects';
   $('sidebar').innerHTML = `
