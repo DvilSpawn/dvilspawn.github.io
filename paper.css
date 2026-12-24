@@ -357,3 +357,27 @@ html:has(.component details[open]){scroll-snap-type:y proximity}
   .overview{min-height:0}
   .reader p{font-size:16px}
 }
+
+/* The footer belongs to the final screen so its anchor can reach the top. */
+#about{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0}
+.bio{margin:auto 0;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:40px 0}
+.bio .section-prompt{margin-top:0}
+.bio h2{margin-bottom:14px}
+.bio .lead{color:var(--ink);font-size:clamp(22px,2vw,30px);line-height:1.3;letter-spacing:-.025em}
+.bio .focus{border-top:2px solid var(--lime);padding-top:20px}
+.focus h3{font-size:clamp(26px,2.3vw,36px);line-height:1.12}
+.focus dt{font:15px monospace;color:var(--lime);padding-top:13px;margin-top:13px;border-top:1px solid var(--line)}
+.focus dd{margin:5px 0 0;font-size:16px;line-height:1.45}
+.bio p:last-child,.focus dl{margin-bottom:0}
+@media(max-width:820px){
+  .bio{grid-template-columns:1fr}
+  .bio p{font-size:17px}
+  .bio .lead{font-size:23px}
+}
+@media(min-width:821px) and (max-height:820px){
+  .bio{padding:20px 0;gap:4vw}
+  .bio h2{font-size:52px}
+  .bio p{font-size:16px;margin:12px 0}
+  .bio .lead{font-size:22px}
+  #about footer{padding:20px 0}
+}
