@@ -81,7 +81,15 @@ summary{list-style:none;padding:10px 0;border-block:1px solid var(--line)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--accent);font-size:20px;line-height:1}
 details[open] summary::after{transform:rotate(45deg)}
-details p{font-size:16px}
+details p{font-size:17px;max-width:56ch}
+details h4{font-size:23px;line-height:1.2;margin:30px 0 10px;letter-spacing:-.025em}
+@media(min-width:781px){
+  article{align-items:start}
+  article>div:first-child{padding-right:8%}
+}
+@media(min-width:980px) and (min-height:680px){
+  article:has(details[open])>:last-child{position:sticky;top:28px}
+}
 .apps a{gap:8px;flex-wrap:wrap}
 .cta:hover{box-shadow:0 0 28px #97c65c33}
 nav a:hover,summary:hover{text-shadow:0 0 14px #ff4e4066}
