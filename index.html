@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiran Jayan — Applied AI & Enterprise Implementation</title>
 <meta name="description" content="Kiran Jayan on rolling out software, building War Room for implementation teams and bringing a favourite Android launcher back to life with Re:TUI.">
-<link rel="stylesheet" href="paper.css?v=3">
-<script defer src="display.js?v=2"></script>
+<link rel="stylesheet" href="paper.css?v=4">
+<script defer src="display.js?v=4"></script>
 </head>
 <body id="top">
 <header><a class="mark" href="#top">KJ<span>_</span></a>
@@ -19,30 +19,37 @@
 <h1>Kiran Jayan<span>.</span></h1>
 <p>I help teams roll out new software, from mapping how they work to going live. I build tools for implementation managers and, after hours, Android apps for people who love terminals.</p>
 <a class="cta" href="#work">Explore my work ↓</a></div>
-<figure aria-hidden="true"><canvas width="1000" height="1000"></canvas>
-<div class="sweep"></div><i></i><i></i><i></i>
-<div class="readout">◉ &nbsp;03 TRACKS</div></figure>
+<figure aria-label="Explore my strengths">
+<div class="scope">
+<canvas aria-hidden="true" width="1000" height="1000"></canvas>
+<div class="sweep"></div>
+<button class="track" aria-label="Implementation" data-proof="I turn customer workflows into a rollout plan."></button>
+<button class="track" aria-label="Automation" data-proof="I build bulk tools with checks before changes go live."></button>
+<button class="track" aria-label="Product design" data-proof="I built a launcher, keyboard and file manager for Android."></button>
+<div class="readout">◉ &nbsp;03 SIGNALS</div></div>
+<figcaption aria-live="polite" aria-atomic="true"><strong>Explore my strengths</strong><div>Hover, tap or focus a radar signal.</div></figcaption>
+</figure>
 </section>
 <section id="work">
-<h2>Selected work</h2>
+<div class="prompt section-prompt" aria-hidden="true">&gt; <b>list projects</b></div><h2>Selected work</h2>
 <article>
 <div><small>01 / Implementation management</small>
 <h3>War Room</h3>
-<p>“We’re ready for training” sounds promising. The second half of that sentence can change your entire week. I built War Room to keep what customers said alongside what the project plan said.</p>
+<p>At Mako, I was implementing a professional services automation (PSA) tool for our customers. A big part of my job was helping them keep track of their projects. My own team had a version of that same problem.</p>
 <details><summary>War Room case study</summary>
-<h4>It started on my laptop</h4>
-<p>In March 2026, I wanted a place to keep track of my own implementation projects. Before the next call, I needed to know what we’d agreed on, what was still open and who I owed an answer to. The first version ran locally with Flask and SQLite.</p>
-<p>Keeping track of the work was only part of the job. Once a customer agreed on a process, someone still had to set it up in Rocketlane. That’s where War Room started to grow.</p>
-<h4>What happens when a team is missing?</h4>
-<p>Take a project template with tasks assigned to several teams. What if one of those teams doesn’t exist in the customer’s workspace? Finding that out halfway through an import leaves you figuring out what changed and what you can safely run again.</p>
-<p>I connected War Room to Rocketlane’s APIs and built a preview of the phases, tasks and assignments. I added checks for missing teams and an approval step. In the field importer, I made the preview editable so a manager could fix a mistake right there.</p>
-<h4>Bringing the conversation back in</h4>
-<p>By April, call review had its own place inside each project. I’d been working with a separate call assistant. Moving the transcript, questions and summaries into War Room meant I could check a detail without leaving the project I was working on.</p>
-<p>In the fictional training example, I’d want to see the exact words about access before changing the plan. AI can help me find that exchange. I still need to check who needs access, when they need it and whether there’s another way to run the session.</p>
-<h4>From one project to the next</h4>
-<p>Reporting brought back the same problem I’d run into with templates. Two customers can ask for the same dashboard and use different fields to track the work. I built a way to reuse a report definition, match it to the fields in each workspace and preview every chart before creating anything.</p>
-<p>War Room eventually moved to Railway and PostgreSQL. I also added a Model Context Protocol (MCP) connection so a manager could ask an AI assistant for a project update and prepare follow-ups without copying notes between tools.</p>
-<p>The part I’d keep even in a much smaller version is the preview. It gives the person who knows the customer a chance to catch the one detail that makes this rollout different.</p></details></div>
+<h4>How are our implementations going?</h4>
+<p>It sounds like a simple question. To answer it, we had to pull together what the team had been working on, how each project was progressing and which decisions were still open. Inviting management to every customer project just to see how we were doing made little sense.</p>
+<p>So I built War Room. I connected it to the PSA platform and gave our team and management a shared view of project health across customers.</p>
+<h4>While I’m here, can I just do the work?</h4>
+<p>Take something as routine as inviting people to a workspace. If I wanted to do it in bulk, I’d reach for the API. War Room was already talking to that API. Why was I still doing this separately?</p>
+<p>I started moving those jobs into War Room. Of course, the nice thing about a bulk operation is that you can do a lot in one go. That’s also the problem. I added checks and previews so we could catch a missing team or a wrong assignment before changing anything in a customer’s workspace.</p>
+<h4>How did we end up making that decision?</h4>
+<p>After a customer call, I’d send out the minutes. At the end of the week, I’d put together an update. A few weeks later, I could tell you what we’d decided. Explaining why could mean going back through several calls, sometimes all the way to a conversation about something else entirely.</p>
+<p>That was the part I wanted War Room to remember.</p>
+<p>We fed Google Meet transcripts into War Room, where a Codex agent summarised the discussions and saved them as linked Markdown notes. I could start with the latest decision, follow it back to an earlier conversation and see what had changed along the way.</p>
+<h4>What the schedule couldn’t tell us</h4>
+<p>A project could be on schedule while the customer was getting increasingly frustrated. We started looking for clues in those conversations. We called them signals.</p>
+<p>If a customer raised the same concern three weeks running, I wanted to know about it before our next call. With the notes linked, I could go back to the first time they’d mentioned it and check what we’d promised to do.</p></details></div>
 <aside>
 <small>Interactive demo / Fictional data</small>
 <h4>Atlas rollout</h4>
@@ -69,7 +76,7 @@
 <a href="https://play.google.com/store/apps/details?id=com.dvil.retui.fm">File Manager <em>Google Play ↗</em></a>
 <a href="https://github.com/DvilSpawn/Re-TUI-Keys">Keys <em>GitHub ↗</em></a></div>
 </article></section>
-<section id="about"><h2>About me</h2>
+<section id="about"><div class="prompt section-prompt" aria-hidden="true">&gt; <b>read bio</b></div><h2>About me</h2>
 <p>I love terminal interfaces. I also spent a fair bit of time trying to get comfortable with NeoVim and never quite managed it. Years of clicking around graphical editors will do that to you.</p>
 <p>That probably explains why I care so much about giving people a choice. I’m happy editing a file to change the way my phone looks. If you’d rather tap a colour in Settings, I want that to work just as well.</p>
 <p>My career has taken me through Sutherland, Zoho and Mako IT Lab. The same instinct shows up in my implementation work. I’ll happily automate the creation of a hundred tasks, but I still want to see who’s getting assigned to what before I press the button.</p>

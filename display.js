@@ -25,6 +25,21 @@ motion.onclick = () => {
 preference.onchange = e => { if (e.matches) setMotion(false); };
 
 const scope = document.querySelector('figure');
+const caption = scope.querySelector('figcaption');
+const tracks = scope.querySelectorAll('.track');
+function showStrength(track) {
+  if (track.classList.contains('selected')) return;
+  tracks.forEach(item => item.classList.toggle('selected', item === track));
+  caption.querySelector('strong').textContent = track.getAttribute('aria-label');
+  caption.querySelector('div').textContent = track.dataset.proof;
+  enter(caption, 5);
+}
+tracks.forEach(track => {
+  track.onfocus = track.onclick = () => showStrength(track);
+  track.onpointerenter = e => {
+    if (e.pointerType === 'mouse') showStrength(track);
+  };
+});
 const hero = document.querySelector('.hero');
 hero.onpointermove = e => {
   if (!enabled || e.pointerType !== 'mouse') return;
@@ -50,12 +65,13 @@ if ('IntersectionObserver' in window) {
       if (entry.target === scope) {
         scope.classList.toggle('idle', !entry.isIntersecting);
       } else if (entry.isIntersecting) {
-        enter(entry.target);
+        if (entry.target.matches('.section-prompt')) entry.target.classList.add('visible');
+        else enter(entry.target);
         observer.unobserve(entry.target);
       }
     }
   });
-  document.querySelectorAll('article, h2, #about p, figure').forEach(el => observer.observe(el));
+  document.querySelectorAll('article, h2, #about p, figure, .section-prompt').forEach(el => observer.observe(el));
 }
 // Keep native fragment history and focus while transitioning between sections.
 window.addEventListener('hashchange', () => {
