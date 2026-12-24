@@ -128,6 +128,26 @@ if ('IntersectionObserver' in window) {
   });
   panels.forEach(panel => reset.observe(panel));
 }
+const reader = document.querySelector('.reader');
+const caseStudy = reader.closest('details');
+const meter = caseStudy.querySelector('.meter');
+function updateMeter() {
+  if (!caseStudy.open) return;
+  const end = reader.scrollHeight - reader.clientHeight;
+  const fraction = end <= 1 || reader.scrollTop >= end - 1 ? 1 : Math.max(0, reader.scrollTop / end);
+  const blocks = Math.floor(fraction * 8);
+  meter.textContent = '[' + '█'.repeat(blocks) + '░'.repeat(8 - blocks) + '] ' +
+    Math.floor(fraction * 100) + '%';
+}
+caseStudy.addEventListener('toggle', updateMeter);
+reader.addEventListener('scroll', updateMeter, {passive:true});
+if ('ResizeObserver' in window) new ResizeObserver(updateMeter).observe(reader);
+reader.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    caseStudy.open = false;
+    caseStudy.querySelector('summary').focus({preventScroll:true});
+  }
+});
 const stages = [
   document.querySelector('#result').textContent,
   'The meeting summary links back to kickoff. Everyone agreed that each trainee would practise in their own account.',

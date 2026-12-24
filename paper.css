@@ -336,6 +336,23 @@ html:has(.component details[open]){scroll-snap-type:y proximity}
   background:var(--paper);padding:clamp(12px,1.6vw,24px);
 }
 .case-slot details:not([open]) .reader{display:none}
+.case-slot summary{display:flex;align-items:center;gap:8px;min-height:45px}
+.case-slot summary::after{margin-left:auto}
+.case-slot .meter{display:none;margin-left:auto;font:13px monospace;white-space:nowrap}
+.case-slot details[open] .meter{display:inline}
+.case-slot details[open] summary::after{margin-left:2px}
+.reader{scrollbar-width:thin}
+@supports selector(::-webkit-scrollbar){
+  .reader{scrollbar-color:auto;scrollbar-width:auto}
+  .reader::-webkit-scrollbar{width:12px}
+  .reader::-webkit-scrollbar-track{background:repeating-linear-gradient(var(--line) 0 5px,var(--paper) 5px 7px)}
+  .reader::-webkit-scrollbar-thumb{background:var(--lime);border:2px solid var(--paper);border-radius:0}
+  .reader::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+}
+@media(max-width:390px){
+  .case-slot summary{font-size:13px;gap:4px}
+  .case-slot .meter{font-size:11px}
+}
 @media(max-width:780px){
   .overview{min-height:0}
   .reader p{font-size:16px}
