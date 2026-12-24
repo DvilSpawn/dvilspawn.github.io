@@ -91,9 +91,6 @@ details h4{font-size:23px;line-height:1.2;margin:30px 0 10px;letter-spacing:-.02
   article{align-items:start}
   article>div:first-child{padding-right:8%}
 }
-@media(min-width:980px) and (min-height:680px){
-  article:has(details[open])>:last-child{position:sticky;top:28px}
-}
 nav a:hover,summary:hover{text-shadow:0 0 14px #ff4e4066}
 @media(max-width:780px){
   .hero::before{mask-image:radial-gradient(ellipse 70% 34% at 50% 78%,black,transparent)}
@@ -292,7 +289,7 @@ figure{width:min(100%,max(230px,calc(100svh - 310px)));justify-self:center}
 }
 @media(prefers-reduced-motion:reduce),(max-height:520px){html{scroll-snap-type:y proximity}}
 html:not(.moving){scroll-snap-type:none}
-html:has(details[open]){scroll-snap-type:y proximity}
+html:has(.component details[open]){scroll-snap-type:y proximity}
 
 /* Compact desktop chapters leave room for the next-section cue. */
 @media(min-width:901px) and (max-height:980px){
@@ -318,5 +315,28 @@ html:has(details[open]){scroll-snap-type:y proximity}
   .component h3{font-size:23px}
   .page .next{margin:0;padding:7px 0}
   .project>p{font-size:15px}
-  #work article>div>p{font-size:16px}
+  #work .overview p{font-size:16px}
+}
+
+/* Keep the overview's footprint, including when the reader is open. */
+.case-slot{position:relative;margin-top:16px;display:grid;grid-template-rows:auto auto;gap:14px}
+.overview{min-height:clamp(210px,30svh,380px)}
+.overview p:first-child,.reader h4:first-child{margin-top:0}
+.overview p:last-child,.reader p:last-child{margin-bottom:0}
+.case-slot details{margin:0}
+.case-slot details::details-content{display:contents;transition:none}
+.case-slot summary span{color:inherit}
+.case-close,.case-slot details[open] .case-open{display:none}
+.case-slot details[open] .case-close{display:inline}
+.case-slot:has(details[open]) .overview{visibility:hidden}
+.reader{
+  position:absolute;inset:0 0 59px;overflow-y:auto;overscroll-behavior-y:contain;
+  scrollbar-gutter:stable;scrollbar-color:var(--lime) var(--line);
+  border:1px solid var(--line);border-left:3px solid var(--lime);
+  background:var(--paper);padding:clamp(12px,1.6vw,24px);
+}
+.case-slot details:not([open]) .reader{display:none}
+@media(max-width:780px){
+  .overview{min-height:0}
+  .reader p{font-size:16px}
 }
