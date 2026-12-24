@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiran Jayan — Applied AI & Enterprise Implementation</title>
 <meta name="description" content="Kiran Jayan on rolling out software, building War Room for implementation teams and bringing a favourite Android launcher back to life with Re:TUI.">
-<link rel="stylesheet" href="paper.css?v=6">
-<script defer src="display.js?v=6"></script>
+<link rel="stylesheet" href="paper.css?v=7">
+<script defer src="display.js?v=7"></script>
 </head>
 <body id="top">
-<header><a class="mark" href="#top">KJ<span>_</span></a>
+<div class="cover"><header><a class="mark" href="#top">KJ<span>_</span></a>
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/DvilSpawn">GitHub ↗</a>
 <div class="preferences">
 <button id="motion" hidden aria-label="Motion" aria-pressed="true">Motion on</button>
 <button id="colorblind" hidden aria-label="Colorblind mode" aria-pressed="false">Colorblind off</button>
 </div></nav></header>
-<main>
+
 <section class="hero">
 <div><div class="prompt" aria-hidden="true">&gt; <b>load profile / kiran_jayan</b></div>
 <small>Applied AI / Enterprise implementation</small>
 <h1>Kiran Jayan<span>.</span></h1>
 <p>I help teams roll out new software, from mapping how they work to going live. I build tools for implementation managers and, after hours, Android apps for people who love terminals.</p>
-<a class="cta" href="#work">Explore my work ↓</a></div>
+</div>
 <figure aria-label="Explore my strengths">
 <div class="scope">
 <canvas aria-hidden="true" width="1000" height="1000"></canvas>
@@ -33,12 +33,15 @@
 <figcaption aria-live="polite" aria-atomic="true"><strong>Explore my strengths</strong><div>Hover, tap or focus a radar signal.</div></figcaption>
 </figure>
 </section>
-<section id="work">
-<div class="prompt section-prompt" aria-hidden="true">&gt; <b>list projects</b></div><h2>Selected work</h2>
+<a class="next" href="#work">Explore my work <span>↓</span></a>
+</div>
+<main>
+<section id="work" class="page">
 <article>
-<div><small>01 / Implementation management</small>
-<h3>War Room</h3>
-<p>At Mako, I was implementing a professional services automation (PSA) tool for our customers. A big part of my job was helping them keep track of their projects. My own team had a version of that same problem.</p>
+<div><div class="prompt section-prompt" aria-hidden="true">&gt; <b>open war_room</b></div>
+<h2>War Room</h2>
+<small>01 / Implementation management</small><p>At Mako, I was implementing a professional services automation (PSA) tool for our customers. A big part of my job was helping them keep track of their projects. My own team had a version of that same problem.</p>
+<p>I built War Room so we could see across projects, run bulk updates and trace a decision back to the conversation that started it.</p>
 <details><summary>War Room case study</summary>
 <h4>How are our implementations going?</h4>
 <p>It sounds like a simple question. To answer it, we had to pull together what the team had been working on, how each project was progressing and which decisions were still open. Inviting management to every customer project just to see how we were doing made little sense.</p>
@@ -54,16 +57,31 @@
 <p>A project could be on schedule while the customer was getting increasingly frustrated. We started looking for clues in those conversations. We called them signals.</p>
 <p>If a customer raised the same concern three weeks running, I wanted to know about it before our next call. With the notes linked, I could go back to the first time they’d mentioned it and check what we’d promised to do.</p></details></div>
 <aside>
-<small>Interactive demo / Fictional data</small>
-<h4>Atlas rollout</h4>
-<blockquote>“We’re ready for training, but our security lead hasn’t signed off on access yet.”</blockquote>
-<div class="steps" role="group" aria-label="Review stages"><button aria-pressed="true">Signal</button><button aria-pressed="false">Review</button><button aria-pressed="false">Action</button></div>
-<p id="result" aria-live="polite">Access approval is pending. Training could slip even though the customer sounds confident.</p>
+<small>Project intelligence / Fictional example</small>
+<h3>Why did training move?</h3>
+<div class="steps" role="group" aria-label="Trace the decision">
+<button aria-pressed="true"><b>01</b>Customer call</button>
+<button aria-pressed="false"><b>02</b>Linked notes</button>
+<button aria-pressed="false"><b>03</b>Risk signal</button>
+<button aria-pressed="false"><b>04</b>Decision</button>
+</div>
+<p id="result" aria-live="polite">“We’re ready for training, but our security lead hasn’t signed off on access yet.”</p>
+<button id="trace">Next step →</button>
 </aside>
 </article>
-<article>
-<div><small>02 / Independent products</small><h3>Re:TUI</h3>
-<p>Years after I stopped using Francesco Andreuzzi’s T-UI Launcher, I was still trying to recreate it on my Android home screen. Eventually I went back to the original code. Today I’ve published three apps on Google Play.</p>
+<a class="next" href="#retui">Explore my Kotlin work <span>↓</span></a>
+</section>
+<section id="retui" class="page">
+<div class="project">
+<div class="prompt section-prompt" aria-hidden="true">&gt; <b>open re_tui</b></div>
+<h2>Re:TUI</h2>
+<small>02 / Open source · Kotlin · Android</small>
+<p>Years after I stopped using Francesco Andreuzzi’s T-UI Launcher, I was still trying to recreate it on my home screen. Eventually I went back to the original code.</p>
+<p>Re:TUI is one open-source project in three parts. You can get all three on GitHub. I added paid Google Play releases for anyone who’d like to support the work.</p>
+<div class="components">
+<div class="component">
+<small>01 / &gt;_</small><h3>Launcher</h3>
+<p>I wanted to share my whole home screen setup with someone, right down to the commands. A wallpaper only gets you so far.</p>
 <details><summary>Why I brought T-UI back</summary>
 <h4>A very roundabout way to learn Kotlin</h4>
 <p>I’d moved on to Nova Launcher and KLWP. I could put pretty much anything I wanted on my screen, and somehow I kept coming back to the idea of a quiet little terminal where I could type what I wanted to do.</p>
@@ -73,13 +91,35 @@
 <p>One thing I loved about T-UI was that you could read its settings in a text editor. I kept that. Change a colour in Re:TUI’s settings and it goes into the same file I’d edit on my computer. I keep my own setups on GitHub.</p>
 <p>That’s what I want from presets. You can take my setup, keep the bits you like, change everything else and share yours. I’d quite like to see what comes back.</p>
 <p><a href="https://re-tui.pages.dev/blogs.html#origin">Read Origin ↗</a> · <a href="https://re-tui.pages.dev/blogs.html#presets-dotfiles">How I use presets ↗</a></p></details>
-<a href="https://re-tui.pages.dev/">Visit Re:TUI ↗</a></div>
-<div class="apps">
-<a href="https://play.google.com/store/apps/details?id=com.dvil.tui_renewed">CLI Launcher <em>Google Play ↗</em></a>
-<a href="https://play.google.com/store/apps/details?id=com.dvil.retui.fm">File Manager <em>Google Play ↗</em></a>
-<a href="https://github.com/DvilSpawn/Re-TUI-Keys">Keys <em>GitHub ↗</em></a></div>
-</article></section>
-<section id="about"><div class="prompt section-prompt" aria-hidden="true">&gt; <b>read bio</b></div><h2>About me</h2>
+<a href="https://github.com/DvilSpawn/Re-TUI">GitHub ↗</a>
+<div class="metrics">★ 111 stars · 7 contributors</div>
+<a class="support" href="https://play.google.com/store/apps/details?id=com.dvil.tui_renewed">Support on Google Play ↗</a>
+</div>
+<div class="component">
+<small>02 / ~/</small><h3>File Manager</h3>
+<p>The original launcher let me manage files from the terminal. I wanted to keep that ability without asking everyone for access to their files.</p>
+<details><summary>Why split it out?</summary>
+<p>Google Play restricts the storage permissions a launcher can request. So I moved file management into a companion app. If you just want a new home screen, you can stop at the launcher.</p>
+<p>For those of us who like typing paths, the file manager suggests them as we go. The two panes let me check where a batch of files is going before I move it.</p></details>
+<a href="https://github.com/DvilSpawn/Re-TUI-FM">GitHub ↗</a>
+<div class="metrics">★ 21 stars · 1 contributor</div>
+<a class="support" href="https://play.google.com/store/apps/details?id=com.dvil.retui.fm">Support on Google Play ↗</a>
+</div>
+<div class="component">
+<small>03 / [↵]</small><h3>Keys</h3>
+<p>A terminal on a phone means typing a lot of commands. I wanted a keyboard that felt at home there and still worked for everyday messages.</p>
+<details><summary>Keeping typing offline</summary>
+<p>A keyboard sees a lot more than the commands I type into Re:TUI. That made the question of where suggestions come from especially important to me.</p>
+<p>Keys keeps its dictionary on the device. The keyboard doesn’t even request internet access. I can switch from typing a command to writing a message and keep using the same keyboard.</p></details>
+<a href="https://github.com/DvilSpawn/Re-TUI-Keys">GitHub ↗</a>
+<div class="metrics">★ 20 stars · 2 contributors</div>
+<a class="support" href="https://play.google.com/store/apps/details?id=com.dvil.retui.keys">Support on Google Play ↗</a>
+</div>
+</div>
+<div class="source"><a href="https://re-tui.pages.dev/">Visit Re:TUI ↗</a> · GitHub counts as of 24 Dec 2026</div>
+</div>
+<a class="next" href="#about">About me <span>↓</span></a>
+</section><section id="about"><div class="prompt section-prompt" aria-hidden="true">&gt; <b>read bio</b></div><h2>About me</h2>
 <p>I love terminal interfaces. I also spent a fair bit of time trying to get comfortable with NeoVim and never quite managed it. Years of clicking around graphical editors will do that to you.</p>
 <p>That probably explains why I care so much about giving people a choice. I’m happy editing a file to change the way my phone looks. If you’d rather tap a colour in Settings, I want that to work just as well.</p>
 <p>My career has taken me through Sutherland, Zoho and Mako IT Lab. The same instinct shows up in my implementation work. I’ll happily automate the creation of a hundred tasks, but I still want to see who’s getting assigned to what before I press the button.</p>

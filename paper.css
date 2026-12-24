@@ -22,8 +22,6 @@ h3{font-size:40px}
 h4{font-size:28px}
 p{color:#adb7b2;max-width:46ch}
 .hero p{font-size:clamp(18px,1.55vw,22px);max-width:41ch}
-.cta{display:inline-block;background:var(--accent);color:#000a04;padding:14px 22px;margin-top:18px;font-weight:bold}
-.cta:hover{background:var(--ink);color:var(--paper)}
 article>div:first-child{padding-right:12%}
 aside{padding:clamp(18px,3vw,40px);background:#000f05;border:1px solid var(--line)}
 blockquote{margin:22px 0;border-left:2px solid var(--accent);padding-left:16px}
@@ -31,8 +29,6 @@ blockquote{margin:22px 0;border-left:2px solid var(--accent);padding-left:16px}
 button{background:none;border:1px solid var(--line);padding:9px 0;flex:1}
 button[aria-pressed=true],button:hover{background:var(--line);color:var(--ink)}
 #result{min-height:5em;margin-bottom:0;font-size:16px}
-.apps a{padding:22px 0;color:var(--ink);border-bottom:1px solid var(--line);font-size:19px}
-.apps a:hover{color:var(--accent)}
 #about{padding-bottom:48px}
 #about p{max-width:68ch}
 footer{padding:34px 0;font-size:14px}
@@ -98,8 +94,6 @@ details h4{font-size:23px;line-height:1.2;margin:30px 0 10px;letter-spacing:-.02
 @media(min-width:980px) and (min-height:680px){
   article:has(details[open])>:last-child{position:sticky;top:28px}
 }
-.apps a{gap:8px;flex-wrap:wrap}
-.cta:hover{box-shadow:0 0 28px #97c65c33}
 nav a:hover,summary:hover{text-shadow:0 0 14px #ff4e4066}
 @media(max-width:780px){
   .hero::before{mask-image:radial-gradient(ellipse 70% 34% at 50% 78%,black,transparent)}
@@ -122,8 +116,6 @@ nav a:hover,summary:hover{text-shadow:0 0 14px #ff4e4066}
 .moving :is(a,button,article,summary),.moving summary::after{
   transition:color .2s,background-color .2s,border-color .25s,box-shadow .25s,text-shadow .2s,transform .25s;
 }
-.moving .cta:hover{transform:translateY(-3px)}
-.moving .apps a:hover{transform:translateX(4px)}
 .moving .hero .prompt b{animation:type 1.15s steps(26)}
 .moving .hero .prompt::after{animation:blink 1.1s steps(1) infinite}
 .moving .section-prompt.visible b{animation:type .7s steps(13)}
@@ -225,3 +217,79 @@ article::before{
   from{clip-path:inset(0 100% 0 0);opacity:.28}
   to{clip-path:inset(-4%);opacity:1}
 }
+
+/* One viewport per chapter, with natural overflow for expanded stories. */
+html{scroll-snap-type:y mandatory}
+.cover,.page,#about{scroll-snap-align:start;scroll-snap-stop:always}
+.cover,.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.hero{flex:1;min-height:0;padding:16px 0}
+figure{width:min(100%,max(230px,calc(100svh - 310px)));justify-self:center}
+.next{display:flex;align-items:center;justify-content:center;gap:18px;border-top:1px solid var(--line);padding:20px 0;color:var(--lime);font:16px monospace}
+.next span{font-size:24px}
+.moving .next span{animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.page{padding-top:clamp(20px,5vh,64px)}
+.page .section-prompt{margin:0}
+.page h2{margin:12px 0 16px}
+.page article,.project{margin:auto 0}
+.page article{border:none;padding:28px 0;background:none;box-shadow:none}
+.page article::before{top:0}
+.page .next{margin-top:22px}
+#work aside h3{font-size:clamp(24px,2.35vw,36px)}
+.steps{display:grid;gap:15px}
+.steps button{position:relative;text-align:left;padding:9px 14px;display:flex;gap:20px;align-items:center}
+.steps button b{color:var(--ink)}
+.steps button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+.steps button.past b::after{content:" ✓"}
+.steps button:not(:last-child)::after{content:"↓";position:absolute;left:20px;top:100%;line-height:15px;color:var(--lime)}
+.moving aside.visible .steps button{animation:arrive .5s backwards}
+.steps button:nth-child(2){--wait:.2s}
+.steps button:nth-child(3){--wait:.4s}
+.steps button:nth-child(4){--wait:.6s}
+.moving aside.visible .steps button{animation-delay:var(--wait,0s)}
+@keyframes arrive{from{opacity:0;transform:translateY(-14px)}}
+#trace{padding:8px 14px}
+#result{margin:16px 0;min-height:6.4em}
+.project>p{max-width:85ch;margin:10px 0}
+.components{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;align-items:start}
+.component{padding:clamp(16px,1.8vw,28px);border:1px solid var(--line);border-top:2px solid var(--lime);background:#000a0426}
+.component:hover,.component:focus-within{border-color:var(--accent)}
+.component h3{font-size:clamp(24px,2.3vw,34px);margin:12px 0}
+.component p{font-size:16px;line-height:1.5}
+.component>p{min-height:7.5em}
+.component a,.source a{font:15px monospace;color:var(--lime)}
+.component a:hover,.source a:hover{text-decoration:underline}
+.metrics,.source,.component .support{font:13px/1.6 monospace;color:var(--ink)}
+.metrics{margin:6px 0}
+.source{margin:18px 0}
+.moving .component.visible{animation:liftCopy .7s backwards}
+@media(min-width:901px){
+  .moving .component.visible:nth-child(2){animation-delay:.12s}
+  .moving .component.visible:nth-child(3){animation-delay:.24s}
+}
+@media(max-width:900px){
+  .components{grid-template-columns:1fr}
+  .component>p{min-height:0}
+}
+@media(max-width:780px){
+  .hero{gap:8px;align-content:center}
+  .hero .prompt{margin-bottom:8px}
+  h1{margin:10px 0}
+  .hero p{margin:8px 0;font-size:16px}
+  figure{width:min(90%,max(195px,calc(100svh - 500px)),360px)}
+  figcaption{font-size:12px;min-height:4.5em;margin-top:5px}
+  .next{padding:12px 0}
+  .page{padding-top:18px}
+  #result{min-height:8em}
+}
+@media(max-height:640px) and (min-width:620px){
+  .hero{grid-template-columns:55% 45%;padding:8px 0}
+  .hero h1{font-size:clamp(32px,6vw,70px);margin:8px 0}
+  .hero p{font-size:15px;margin:6px 0}
+  .hero .prompt{margin:0}
+  figure{width:min(92%,max(160px,calc(100svh - 232px)))}
+  header,.next{padding:6px 0}
+}
+@media(prefers-reduced-motion:reduce),(max-height:520px){html{scroll-snap-type:y proximity}}
+html:not(.moving){scroll-snap-type:none}
+html:has(details[open]){scroll-snap-type:y proximity}

@@ -82,7 +82,7 @@ if ('IntersectionObserver' in window) {
   }).observe(scope);
 
   // Reserve enough space for the leading edge to be seen before firing.
-  const panels = document.querySelectorAll('.section-prompt, article, article > :last-child, #about p');
+  const panels = document.querySelectorAll('.section-prompt, article, aside, .component, #about p');
   let reveal;
   function watchPanels() {
     reveal?.disconnect();
@@ -109,12 +109,21 @@ if ('IntersectionObserver' in window) {
 }
 const stages = [
   document.querySelector('#result').textContent,
-  'Check the project plan. Training starts Thursday and every attendee needs an approved account. Who can confirm access?',
-  'Ask the security lead for a decision by Wednesday. If approval slips, arrange a walkthrough using a demo account.'
+  'The meeting summary links back to kickoff. Everyone agreed that each trainee would practise in their own account.',
+  'Access has come up on two calls. Training is still booked for Thursday, but nobody can sign in yet.',
+  'The manager and customer move hands-on training to Monday. The weekly update links that decision to the original access requirement.'
 ];
 const buttons = document.querySelectorAll('.steps button');
+const trace = document.querySelector('#trace');
+let current = 0;
+trace.onclick = () => buttons[(current+1)%buttons.length].click();
 buttons.forEach((button, i) => button.onclick = () => {
-  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  current = i;
+  trace.textContent = i === stages.length-1 ? 'Replay ↺' : 'Next step →';
+  buttons.forEach((b,n) => {
+    b.setAttribute('aria-pressed', String(b === button));
+    b.classList.toggle('past', n < i);
+  });
   document.querySelector('#result').textContent = stages[i];
   enter(document.querySelector('#result'), 6);
 });
