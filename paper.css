@@ -185,7 +185,7 @@ article::before{
 .moving.watching article.visible>:last-child:not(.visible):not(:focus-within){opacity:.35}
 .moving .section-prompt.visible+h2{animation:titleLift .8s cubic-bezier(.16,.8,.18,1)}
 .moving article.visible::before{animation:drawLine .95s cubic-bezier(.2,.65,.25,1)}
-.moving article.visible>div:first-child,.moving #about p.visible{
+.moving #about p.visible{
   animation:liftCopy .84s cubic-bezier(.16,.8,.18,1)
 }
 .moving article.visible h3{animation:lockTitle .85s ease-out}
